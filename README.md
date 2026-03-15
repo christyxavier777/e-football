@@ -6,7 +6,7 @@ eFootball Protocol is a React + Vite tournament dashboard for running a small eF
 
 - Live standings table backed by Supabase
 - Round-based fixture browser with completion status
-- Local admin mode for editing standings and toggling fixture status
+- Password-gated admin mode for editing standings and toggling fixture status
 - Top-4 playoff projection based on current league table
 - Tailwind CSS v4 styling with a terminal / neon broadcast look
 - Realtime sync for `teams` and `fixtures` updates
@@ -98,9 +98,10 @@ Create a `.env.local` file with:
 ```env
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+VITE_ADMIN_PASSWORD=choose_a_passcode_for_admin_mode
 ```
 
-These variables are read in `src/lib/supabaseClient.js`.
+The Supabase variables are read in `src/lib/supabaseClient.js`. `VITE_ADMIN_PASSWORD` is used by the standings UI to unlock admin mode.
 
 ## Local Development
 
@@ -129,7 +130,7 @@ npm run dev
 
 ## Notes
 
-- The app currently uses a local UI toggle for admin mode. It is not authenticated.
+- Admin mode now uses a frontend password prompt via `VITE_ADMIN_PASSWORD`. This is a light client-side gate, not full authentication.
 - `src/data/fullFixtures.json` contains the full 30-match schedule used to seed and display fixtures.
 - `src/data/teams.json` contains starter team data, though the standings component currently seeds its own initial team list in code.
 - `supabase-setup.sql` only includes the checked-in `teams` setup, so the `fixtures` table still needs to be created separately unless you extend that SQL yourself.
