@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "Arsenal",
+    "played": 0,
+    "wins": 0,
+    "draws": 0,
+    "losses": 0,
+    "gd": 0,
+    "points": 0
+  },
+  {
+    "id": 2,
+    "name": "Real Madrid",
+    "played": 0,
+    "wins": 0,
+    "draws": 0,
+    "losses": 0,
+    "gd": 0,
+    "points": 0
+  },
+  {
+    "id": 3,
+    "name": "Barcelona",
+    "played": 0,
+    "wins": 0,
+    "draws": 0,
+    "losses": 0,
+    "gd": 0,
+    "points": 0
+  },
+  {
+    "id": 4,
+    "name": "Dortmund",
+    "played": 0,
+    "wins": 0,
+    "draws": 0,
+    "losses": 0,
+    "gd": 0,
+    "points": 0
+  },
+  {
+    "id": 5,
+    "name": "AC Milan",
+    "played": 0,
+    "wins": 0,
+    "draws": 0,
+    "losses": 0,
+    "gd": 0,
+    "points": 0
+  },
+  {
+    "id": 6,
+    "name": "Bayern Munich",
+    "played": 0,
+    "wins": 0,
+    "draws": 0,
+    "losses": 0,
+    "gd": 0,
+    "points": 0
+  }
+]
