@@ -132,6 +132,5 @@ npm run dev
 
 - Admin mode now uses a frontend password prompt via `VITE_ADMIN_PASSWORD`. This is a light client-side gate, not full authentication.
 - `src/data/fullFixtures.json` contains the full 30-match schedule used to seed and display fixtures.
-- `src/data/teams.json` contains starter team data, though the standings component currently seeds its own initial team list in code.
 - `supabase-setup.sql` only includes the checked-in `teams` setup, so the `fixtures` table still needs to be created separately unless you extend that SQL yourself.
 - `.vercel/project.json` indicates the project is linked to Vercel for deployment.

@@ -3,15 +3,6 @@ import { supabase } from '../lib/supabaseClient';
 
 const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD?.trim() ?? '';
 
-const INITIAL_TEAMS = [
-  { id: 1, name: 'Arsenal', played: 0, wins: 0, draws: 0, losses: 0, gd: 0, points: 0 },
-  { id: 2, name: 'Real Madrid', played: 0, wins: 0, draws: 0, losses: 0, gd: 0, points: 0 },
-  { id: 3, name: 'Barcelona', played: 0, wins: 0, draws: 0, losses: 0, gd: 0, points: 0 },
-  { id: 4, name: 'Dortmund', played: 0, wins: 0, draws: 0, losses: 0, gd: 0, points: 0 },
-  { id: 5, name: 'AC Milan', played: 0, wins: 0, draws: 0, losses: 0, gd: 0, points: 0 },
-  { id: 6, name: 'Bayern Munich', played: 0, wins: 0, draws: 0, losses: 0, gd: 0, points: 0 },
-];
-
 const StandingsProtocol = ({ isAdmin, setIsAdmin, onTeamsUpdate }) => {
   const [isScanning, setIsScanning] = useState(true);
   const [teams, setTeams] = useState([]);
@@ -32,43 +23,39 @@ const StandingsProtocol = ({ isAdmin, setIsAdmin, onTeamsUpdate }) => {
     }
   }, [showAdminPrompt]);
 
-  const fetchTeams = async () => {
-    const { data, error } = await supabase.from('teams').select('*');
-    if (error) {
-      console.error('Error fetching teams:', error);
-      return;
-    }
-
-    setTeams(data || []);
-  };
-
-  const handleSetupTeams = async () => {
-    console.log('Seeding initial teams...');
-    const { error } = await supabase.from('teams').insert(INITIAL_TEAMS);
-    if (error) {
-      console.error('Setup error:', error);
-      return;
-    }
-
-    fetchTeams();
-  };
-
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsScanning(false);
     }, 50);
 
-    fetchTeams();
+    let isActive = true;
+    const loadTeams = async () => {
+      const { data, error } = await supabase.from('teams').select('*');
+      if (error) {
+        console.error('Error fetching teams:', error);
+        return;
+      }
+
+      if (isActive) {
+        setTeams(data || []);
+      }
+    };
+
+    const initialLoadTimer = setTimeout(() => {
+      void loadTeams();
+    }, 0);
 
     const channel = supabase
       .channel('schema-db-changes')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'teams' }, () => {
-        fetchTeams();
+        void loadTeams();
       })
       .subscribe();
 
     return () => {
+      isActive = false;
       clearTimeout(timer);
+      clearTimeout(initialLoadTimer);
       supabase.removeChannel(channel);
     };
   }, []);
@@ -189,12 +176,6 @@ const StandingsProtocol = ({ isAdmin, setIsAdmin, onTeamsUpdate }) => {
                       className="relative z-30 px-3 py-1 text-[10px] font-bold text-[var(--color-neon-blue)] transition-colors hover:bg-[var(--color-neon-blue)]/40 sm:text-xs border border-[var(--color-neon-blue)] bg-[var(--color-neon-blue)]/20"
                     >
                       SAVE UPDATES
-                    </button>
-                    <button
-                      onClick={handleSetupTeams}
-                      className="relative z-30 border border-[var(--color-neon-green)] px-2 py-1 text-[10px] text-[var(--color-neon-green)] transition-colors hover:bg-[var(--color-neon-green)]/20 sm:text-xs"
-                    >
-                      SETUP
                     </button>
                   </>
                 )}

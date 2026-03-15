@@ -48,14 +48,15 @@ function App() {
         </div>
 
         {/* Row 2: Rules + Playoffs — fills the empty space */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full">
-          <div className="lg:col-span-8 flex flex-col">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-6 w-full">
+          <div className="flex flex-col">
             <RulesPanel />
           </div>
-          <div className="lg:col-span-4 flex flex-col">
+          <div className="flex flex-col">
             <PlayoffsProtocol teams={teamsStore} />
           </div>
         </div>
+
       </main>
       
       <RulesDatabase isOpen={showRules} onClose={() => setShowRules(false)} />

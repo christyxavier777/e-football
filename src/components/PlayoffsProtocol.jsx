@@ -53,7 +53,7 @@ const PlayoffsProtocol = ({ teams }) => {
         </span>
       </div>
 
-      <div className="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-12 py-4">
+      <div className="flex flex-col items-center justify-center gap-4 py-4 md:flex-row md:items-center md:justify-between md:gap-4 lg:gap-6">
         
         {/* SEMI 1 */}
         <div className="flex flex-col w-full md:w-64 space-y-2">
@@ -71,7 +71,7 @@ const PlayoffsProtocol = ({ teams }) => {
 
         {/* CONNECTORS (Desktop) */}
         <div className="hidden md:flex flex-col justify-center items-center opacity-50">
-          <div className="w-8 border-t-2 border-[var(--color-panel-border)] group-hover:border-[var(--color-neon-blue)] transition-colors"></div>
+          <div className="w-4 lg:w-6 border-t-2 border-[var(--color-panel-border)] group-hover:border-[var(--color-neon-blue)] transition-colors"></div>
         </div>
 
         {/* SEMI 2 */}
